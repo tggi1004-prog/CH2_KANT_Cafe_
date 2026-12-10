@@ -7,6 +7,8 @@ import MenuCard from "./components/MenuCard";
 import type { Menu } from "./lib/cafeTypes";
 // 커스텀 Hook
 import { useCart } from "./hooks/useCart";
+import { menus } from "./data/data";
+import { CustomerInfo } from "./components/ContextExample";
 
 function App() {
   const { cart, addMenu, total, clearCart } = useCart();
@@ -69,7 +71,7 @@ function App() {
     }
 
     // 장바구니 비우기
-    clearCart;
+    clearCart();
 
     // TODO: 백앤드 서버에 데이터 전송
     // 확인 메시지 출력
@@ -85,6 +87,9 @@ function App() {
             KANT CAFE
           </p>
           <h1 className="text-2xl font-bold">오늘의 메뉴</h1>
+        </div>
+        <div>
+          <CustomerInfo />
         </div>
       </header>
 
